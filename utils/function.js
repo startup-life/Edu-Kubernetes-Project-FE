@@ -1,8 +1,9 @@
 export const getServerUrl = () => {
     const host = window.location.hostname;
-    return host.includes('localhost')
-        ? 'http://localhost:3000'
-        : `http://${host}:3000`;
+    if (host.includes('localhost')) {
+        return 'http://localhost:3000'; 
+    }
+    return 'https://api-kube.adapterz.kr';
 };
 
 export const setCookie = (cookie_name, value, days) => {
